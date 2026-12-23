@@ -49,38 +49,28 @@ const formHasErrors = () => {
         errorFlag = true;
     };
 
-    // 1. Validate initial investment (defaults to 0 if empty; negative values are invalid)
+    // 1. Validate initial investment (defaults to 0 if empty; error only when negative)
     const initialInvestmentField = document.getElementById('initial-investment');
     defaultToZeroIfEmpty(initialInvestmentField);
-    if (!isValidNumber(initialInvestmentField)) {
-        showError(initialInvestmentField, 'Please enter a valid initial investment amount.', true);
-    } else if (!isValidNumberRange(initialInvestmentField, 0)) {
+    if (isNegativeNumber(initialInvestmentField)) {
         showError(initialInvestmentField, 'Initial investment cannot be negative.', true);
     }
 
-    // 2. Validate recurring investment (defaults to 0 if empty; negative values are invalid)
+    // 2. Validate recurring investment (defaults to 0 if empty; error only when negative)
     const recurringInvestmentField = document.getElementById('recurring-investment');
     defaultToZeroIfEmpty(recurringInvestmentField);
-    if (!isValidNumber(recurringInvestmentField)) {
-        showError(recurringInvestmentField, 'Please enter a valid recurring investment amount.', true);
-    } else if (!isValidNumberRange(recurringInvestmentField, 0)) {
+    if (isNegativeNumber(recurringInvestmentField)) {
         showError(recurringInvestmentField, 'Recurring investment cannot be negative.', true);
     }
 
-    // 3. Validate recurring investment frequency
-    const recurringFrequencyField = document.getElementById('recurring-frequency');
-    if (!isSelected(recurringFrequencyField)) {
-        showError(recurringFrequencyField, 'Please select a recurring investment frequency.');
-    }
-
-    // 4. Validate start date
+    // 3. Validate start date
     const startDateField = document.getElementById('start-date');
     const startDate = parseDateInput(startDateField.value);
     if (!startDate) {
         showError(startDateField, 'Please select a valid start date.');
     }
 
-    // 5. Validate end date and date order
+    // 4. Validate end date and date order
     const endDateField = document.getElementById('end-date');
     const endDate = parseDateInput(endDateField.value);
     if (!endDate) {
@@ -93,65 +83,24 @@ const formHasErrors = () => {
 };
 
 /**
- * Determines whether a form field has non-empty input.
- *
- * @param {HTMLInputElement | HTMLSelectElement} fieldElement - The form control to check
- * @return {boolean} True if the field has non-whitespace input; False otherwise
- */
-const formFieldHasInput = (fieldElement) => {
-    return fieldElement != null && fieldElement.value != null && fieldElement.value.trim() !== '';
-};
-
-/**
- * Sets a numeric input's value to "0" when left empty (ignoring malformed browser input).
+ * Sets a numeric input's value to "0" when left empty.
  *
  * @param {HTMLInputElement} fieldElement - The numeric input element
  */
 const defaultToZeroIfEmpty = (fieldElement) => {
-    if (!formFieldHasInput(fieldElement) && !fieldElement.validity?.badInput) {
+    if (fieldElement.value.trim() === '') {
         fieldElement.value = '0';
     }
 };
 
 /**
- * Determines whether a field's value is a finite number.
+ * Determines whether a numeric input's value is negative.
  *
  * @param {HTMLInputElement} numberElement - The number input element to check
- * @return {boolean} True if the value parses to a finite number; False otherwise
+ * @return {boolean} True if the value is less than 0; False otherwise
  */
-const isValidNumber = (numberElement) => {
-    if (!formFieldHasInput(numberElement)) {
-        return false;
-    }
-
-    return Number.isFinite(Number(numberElement.value.trim()));
-};
-
-/**
- * Determines whether a number input's value falls within [min, max].
- *
- * @param {HTMLInputElement} numberElement - The number input element to check
- * @param {number} min - Minimum allowed value (inclusive)
- * @param {number} [max=Infinity] - Maximum allowed value (inclusive)
- * @return {boolean} True if the value is a valid number within the range; False otherwise
- */
-const isValidNumberRange = (numberElement, min, max = Infinity) => {
-    if (!isValidNumber(numberElement)) {
-        return false;
-    }
-
-    const value = Number(numberElement.value.trim());
-    return value >= min && value <= max;
-};
-
-/**
- * Determines whether a select element has a non-default option selected.
- *
- * @param {HTMLSelectElement} selectElement - The select element to check
- * @return {boolean} True if an option is selected; False if left at default
- */
-const isSelected = (selectElement) => {
-    return formFieldHasInput(selectElement);
+const isNegativeNumber = (numberElement) => {
+    return Number(numberElement.value.trim()) < 0;
 };
 
 /**
@@ -235,10 +184,14 @@ const hideAllErrors = (form = document.getElementById('dca-form')) => {
         return;
     }
 
-    form.querySelectorAll('input, select').forEach((field) => {
-        if (field.id) {
-            clearErrorMessage(field.id);
-        }
+    form.querySelectorAll('.error-message').forEach((errorEl) => {
+        errorEl.textContent = '';
+        errorEl.style.display = 'none';
+    });
+
+    form.querySelectorAll('.input-error').forEach((field) => {
+        field.classList.remove('input-error');
+        field.removeAttribute('aria-invalid');
     });
 };
 
@@ -249,7 +202,7 @@ const hideAllErrors = (form = document.getElementById('dca-form')) => {
  */
 const handleFieldUpdate = (e) => {
     const target = e.target;
-    if (!target || !target.matches('input, select') || !target.id) {
+    if (!target || !target.matches('input') || !target.id) {
         return;
     }
 
