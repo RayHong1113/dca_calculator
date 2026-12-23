@@ -11,6 +11,8 @@
     --accent-color: #2563eb;
     --accent-hover: #1d4ed8;
     --accent-ring: rgba(37, 99, 235, 0.15);
+    --error-color: #dc2626;
+    --error-ring: rgba(220, 38, 38, 0.15);
     --radius-md: 8px;
     --radius-lg: 12px;
 }
@@ -60,6 +62,11 @@ main {
     flex-direction: column;
 }
 
+main form {
+    display: flex;
+    flex-direction: column;
+}
+
 /* Form labels */
 main label {
     font-size: 0.9rem;
@@ -104,7 +111,26 @@ main select:focus {
     box-shadow: 0 0 0 3px var(--accent-ring);
 }
 
-/* Reserved styles for a future submit/calculate button */
+/* Validation error states */
+main input.input-error,
+main select.input-error {
+    border-color: var(--error-color);
+}
+
+main input.input-error:focus,
+main select.input-error:focus {
+    border-color: var(--error-color);
+    box-shadow: 0 0 0 3px var(--error-ring);
+}
+
+.error-message {
+    display: none;
+    font-size: 0.82rem;
+    color: var(--error-color);
+    margin-top: 0.35rem;
+}
+
+/* Submit button */
 main button {
     margin-top: 1.5rem;
     padding: 0.75rem 1rem;
@@ -121,6 +147,19 @@ main button {
 
 main button:hover {
     background-color: var(--accent-hover);
+}
+
+/* Reserved result display section */
+.result-section {
+    margin-top: 1.5rem;
+    padding: 1.25rem;
+    background-color: var(--input-bg);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+}
+
+.result-section[hidden] {
+    display: none;
 }
 
 /* Mobile responsiveness */
