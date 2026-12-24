@@ -1,44 +1,13 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DCA Calculator</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
-</head>
-<body>
-    <header>DCA Calculator</header>
-    <main>
-        <form id="dca-form" novalidate>
-            <label for="initial-investment">Initial Investment</label>
-            <input type="number" id="initial-investment" min="0" step="any" value="1000" placeholder="Enter initial investment amount">
-            <span id="initial-investment-error" class="error-message"></span>
-
-            <label for="recurring-investment">Recurring Investment</label>
-            <input type="number" id="recurring-investment" min="0" step="any" value="100" placeholder="Enter recurring investment amount">
-            <span id="recurring-investment-error" class="error-message"></span>
-
-            <label for="recurring-frequency">Recurring Investment Frequency</label>
-            <select id="recurring-frequency">
-                <option value="weekly">Weekly</option>
-                <option value="biweekly">Bi-weekly</option>
-                <option value="monthly" selected>Monthly</option>
-            </select>
-
-            <label for="start-date">Start Date</label>
-            <input type="date" id="start-date">
-            <span id="start-date-error" class="error-message"></span>
-
-            <label for="end-date">End Date</label>
-            <input type="date" id="end-date">
-            <span id="end-date-error" class="error-message"></span>
-
-            <button type="submit" id="calculate-btn">Calculate</button>
-        </form>
-
-        <!-- Reserved container for future calculation results -->
-        <section id="result" class="result-section" aria-live="polite" hidden></section>
-    </main>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>dca_calculator</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
