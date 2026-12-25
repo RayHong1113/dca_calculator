@@ -25,13 +25,40 @@ interface FormErrors {
   endDate?: string;
 }
 
+const formatDateForInput = (date: Date): string => {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+};
+
+const getDefaultDateRange = (): { startDate: string; endDate: string } => {
+  const today = new Date();
+  const targetYear = today.getFullYear() - 3;
+  const targetMonth = today.getMonth();
+  const lastDayOfTargetMonth = new Date(targetYear, targetMonth + 1, 0).getDate();
+  const threeYearsAgo = new Date(
+    targetYear,
+    targetMonth,
+    Math.min(today.getDate(), lastDayOfTargetMonth)
+  );
+
+  return {
+    startDate: formatDateForInput(threeYearsAgo),
+    endDate: formatDateForInput(today),
+  };
+};
+
 function App() {
-  const [values, setValues] = useState<FormValues>({
-    initialInvestment: '1000',
-    recurringInvestment: '100',
-    recurringFrequency: 'monthly',
-    startDate: '',
-    endDate: '',
+  const [values, setValues] = useState<FormValues>(() => {
+    const { startDate, endDate } = getDefaultDateRange();
+    return {
+      initialInvestment: '1000',
+      recurringInvestment: '100',
+      recurringFrequency: 'monthly',
+      startDate,
+      endDate,
+    };
   });
   const [errors, setErrors] = useState<FormErrors>({});
 
