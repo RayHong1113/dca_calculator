@@ -230,6 +230,57 @@ main button[type="submit"]:hover {
     color: var(--text-secondary);
 }
 
+/* 2x2 KPI summary grid above the chart */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 1.5rem;
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.kpi-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.kpi-label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 0.25rem;
+}
+
+.kpi-value {
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+.kpi-positive {
+    color: #15803d;
+}
+
+.kpi-negative {
+    color: var(--error-color);
+}
+
+.kpi-sub {
+    margin-top: 0.2rem;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+}
+
+/* Recharts canvas wrapper */
+.chart-container {
+    width: 100%;
+    min-height: 315px;
+    flex: 1;
+}
+
 .chart-placeholder {
     flex: 1;
     min-height: 315px;
@@ -277,5 +328,14 @@ main button[type="submit"]:hover {
     .form-card,
     .chart-card {
         padding: 1.25rem;
+    }
+
+    .kpi-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .kpi-value {
+        font-size: 1.4rem;
     }
 }
