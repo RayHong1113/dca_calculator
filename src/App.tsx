@@ -113,7 +113,7 @@ function App() {
         <form id="dca-form" onSubmit={handleSubmit} noValidate>
           <FormInput
             id="initial-investment"
-            label="Initial Investment"
+            label="Initial Investment($)"
             type="number"
             min="0"
             step="any"
@@ -128,7 +128,7 @@ function App() {
 
           <FormInput
             id="recurring-investment"
-            label="Recurring Investment"
+            label="Recurring Investment($)"
             type="number"
             min="0"
             step="any"
