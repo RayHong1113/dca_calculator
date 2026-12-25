@@ -1,6 +1,16 @@
 import { FormInput } from './components/FormInput';
 import { FormSelect, type SelectOption } from './components/FormSelect';
-import { useDcaForm, type Frequency } from './hooks/useDcaForm';
+import { ModeToggle, type ModeOption } from './components/ModeToggle';
+import {
+  useDcaForm,
+  type CalculationMode,
+  type Frequency,
+} from './hooks/useDcaForm';
+
+const MODE_OPTIONS: readonly ModeOption<CalculationMode>[] = [
+  { value: 'real-asset', label: 'By Real Asset' },
+  { value: 'fixed-rate', label: 'By Fixed Rate' },
+];
 
 const FREQUENCY_OPTIONS: readonly SelectOption<Frequency>[] = [
   { value: 'weekly', label: 'Weekly' },
@@ -15,6 +25,12 @@ function App() {
     <>
       <header>DCA Calculator</header>
       <main>
+        <ModeToggle
+          value={values.mode}
+          options={MODE_OPTIONS}
+          onChange={(mode) => updateField('mode', mode)}
+        />
+
         <form id="dca-form" onSubmit={handleSubmit} noValidate>
           <FormInput
             id="initial-investment"
@@ -48,23 +64,52 @@ function App() {
             onChange={(val) => updateField('recurringFrequency', val)}
           />
 
-          <FormInput
-            id="start-date"
-            label="Start Date"
-            type="date"
-            value={values.startDate}
-            error={errors.startDate}
-            onChange={(val) => updateField('startDate', val)}
-          />
+          {values.mode === 'real-asset' ? (
+            <>
+              <FormInput
+                id="start-date"
+                label="Start Date"
+                type="date"
+                value={values.startDate}
+                error={errors.startDate}
+                onChange={(val) => updateField('startDate', val)}
+              />
 
-          <FormInput
-            id="end-date"
-            label="End Date"
-            type="date"
-            value={values.endDate}
-            error={errors.endDate}
-            onChange={(val) => updateField('endDate', val)}
-          />
+              <FormInput
+                id="end-date"
+                label="End Date"
+                type="date"
+                value={values.endDate}
+                error={errors.endDate}
+                onChange={(val) => updateField('endDate', val)}
+              />
+            </>
+          ) : (
+            <>
+              <FormInput
+                id="annual-return"
+                label="Annual return (%)"
+                type="number"
+                step="any"
+                placeholder="Enter expected annual return"
+                value={values.annualReturn}
+                error={errors.annualReturn}
+                onChange={(val) => updateField('annualReturn', val)}
+              />
+
+              <FormInput
+                id="period-years"
+                label="Period (year)"
+                type="number"
+                min="1"
+                step="any"
+                placeholder="Enter investment period in years"
+                value={values.periodYears}
+                error={errors.periodYears}
+                onChange={(val) => updateField('periodYears', val)}
+              />
+            </>
+          )}
 
           <button type="submit" id="calculate-btn">
             Calculate

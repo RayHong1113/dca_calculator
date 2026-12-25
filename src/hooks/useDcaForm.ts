@@ -1,14 +1,18 @@
 import { useState, type SubmitEvent } from 'react';
 import { getDefaultDateRange } from '../utils/date';
 
+export type CalculationMode = 'real-asset' | 'fixed-rate';
 export type Frequency = 'weekly' | 'biweekly' | 'monthly';
 
 export interface FormValues {
+  mode: CalculationMode;
   initialInvestment: string;
   recurringInvestment: string;
   recurringFrequency: Frequency;
   startDate: string;
   endDate: string;
+  annualReturn: string;
+  periodYears: string;
 }
 
 export interface FormErrors {
@@ -16,17 +20,22 @@ export interface FormErrors {
   recurringInvestment?: string;
   startDate?: string;
   endDate?: string;
+  annualReturn?: string;
+  periodYears?: string;
 }
 
 export function useDcaForm(onValidSubmit?: (values: FormValues) => void) {
   const [values, setValues] = useState<FormValues>(() => {
     const { startDate, endDate } = getDefaultDateRange();
     return {
+      mode: 'real-asset',
       initialInvestment: '1000',
       recurringInvestment: '100',
       recurringFrequency: 'monthly',
       startDate,
       endDate,
+      annualReturn: '8',
+      periodYears: '10',
     };
   });
 
@@ -37,6 +46,18 @@ export function useDcaForm(onValidSubmit?: (values: FormValues) => void) {
       ...prev,
       [field]: value,
     }));
+
+    if (field === 'mode') {
+      // Clear mode-specific errors when switching calculation modes
+      setErrors((prev) => ({
+        ...prev,
+        startDate: undefined,
+        endDate: undefined,
+        annualReturn: undefined,
+        periodYears: undefined,
+      }));
+      return;
+    }
 
     if (field !== 'recurringFrequency') {
       setErrors((prev) => ({
@@ -57,6 +78,10 @@ export function useDcaForm(onValidSubmit?: (values: FormValues) => void) {
         values.initialInvestment.trim() === '' ? '0' : values.initialInvestment,
       recurringInvestment:
         values.recurringInvestment.trim() === '' ? '0' : values.recurringInvestment,
+      annualReturn:
+        values.mode === 'fixed-rate' && values.annualReturn.trim() === ''
+          ? '0'
+          : values.annualReturn,
     };
     setValues(nextValues);
 
@@ -71,14 +96,27 @@ export function useDcaForm(onValidSubmit?: (values: FormValues) => void) {
       nextErrors.recurringInvestment = 'Recurring investment cannot be negative.';
     }
 
-    if (!nextValues.startDate) {
-      nextErrors.startDate = 'Please select a valid start date.';
-    }
+    if (nextValues.mode === 'real-asset') {
+      if (!nextValues.startDate) {
+        nextErrors.startDate = 'Please select a valid start date.';
+      }
 
-    if (!nextValues.endDate) {
-      nextErrors.endDate = 'Please select a valid end date.';
-    } else if (nextValues.startDate && nextValues.endDate <= nextValues.startDate) {
-      nextErrors.endDate = 'End date must be later than start date.';
+      if (!nextValues.endDate) {
+        nextErrors.endDate = 'Please select a valid end date.';
+      } else if (nextValues.startDate && nextValues.endDate <= nextValues.startDate) {
+        nextErrors.endDate = 'End date must be later than start date.';
+      }
+    } else {
+      if (Number(nextValues.annualReturn) < -100) {
+        nextErrors.annualReturn = 'Annual return cannot be less than -100%.';
+      }
+
+      if (
+        nextValues.periodYears.trim() === '' ||
+        Number(nextValues.periodYears) <= 0
+      ) {
+        nextErrors.periodYears = 'Period must be greater than 0 years.';
+      }
     }
 
     setErrors(nextErrors);
