@@ -56,7 +56,7 @@ export function ChartCard({ mode, result }: ChartCardProps) {
             </div>
 
             <div className="kpi-item">
-              <dt className="kpi-label">Simple return</dt>
+              <dt className="kpi-label">Total return</dt>
               <dd
                 className={`kpi-value ${isGainPositive ? 'kpi-positive' : 'kpi-negative'}`}
               >
