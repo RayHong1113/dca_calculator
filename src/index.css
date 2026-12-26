@@ -495,13 +495,40 @@ main button[type="submit"]:hover {
     border-radius: var(--radius-sm);
 }
 
-/* Multi-asset comparison summary table */
-.comparison-table-wrap {
-    width: 100%;
-    overflow-x: auto;
+/* Multi-asset comparison summary */
+.comparison-section {
     padding-bottom: 1.25rem;
     margin-bottom: 1.25rem;
     border-bottom: 1px solid var(--border-subtle);
+}
+
+.comparison-invested-bar {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 0.65rem 0.85rem;
+    margin-bottom: 0.85rem;
+    background-color: var(--input-bg);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+}
+
+.comparison-invested-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.comparison-invested-value {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+}
+
+.comparison-table-wrap {
+    width: 100%;
+    overflow-x: auto;
 }
 
 .comparison-table {
@@ -523,6 +550,16 @@ main button[type="submit"]:hover {
     padding: 0.55rem 0.5rem;
     color: var(--text-primary);
     border-bottom: 1px solid var(--border-subtle);
+}
+
+.comparison-table td.kpi-positive {
+    color: #15803d;
+    font-weight: 600;
+}
+
+.comparison-table td.kpi-negative {
+    color: var(--error-color);
+    font-weight: 600;
 }
 
 .comparison-table tbody tr:last-child td {
