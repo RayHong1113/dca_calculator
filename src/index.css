@@ -122,7 +122,7 @@ main form {
 }
 
 /* Form labels */
-main label {
+.form-card label {
     font-size: 0.92rem;
     font-weight: 700;
     color: var(--text-primary);
@@ -130,13 +130,13 @@ main label {
     margin-bottom: 0.45rem;
 }
 
-main label:first-of-type {
+.form-card label:first-of-type {
     margin-top: 0;
 }
 
 /* Form inputs and selects (~36px tall controls) */
-main input,
-main select {
+.form-card input,
+.form-card select {
     width: 100%;
     min-height: 36px;
     padding: 0.45rem 0.65rem;
@@ -150,17 +150,17 @@ main select {
     transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
-main input::placeholder {
+.form-card input::placeholder {
     color: var(--text-muted);
 }
 
-main input:hover,
-main select:hover {
+.form-card input:hover,
+.form-card select:hover {
     border-color: var(--text-muted);
 }
 
-main input:focus,
-main select:focus {
+.form-card input:focus,
+.form-card select:focus {
     outline: none;
     background-color: var(--card-bg);
     border-color: var(--accent-color);
@@ -168,13 +168,13 @@ main select:focus {
 }
 
 /* Validation error states */
-main input.input-error,
-main select.input-error {
+.form-card input.input-error,
+.form-card select.input-error {
     border-color: var(--error-color);
 }
 
-main input.input-error:focus,
-main select.input-error:focus {
+.form-card input.input-error:focus,
+.form-card select.input-error:focus {
     border-color: var(--error-color);
     box-shadow: 0 0 0 3px var(--error-ring);
 }
@@ -228,6 +228,311 @@ main button[type="submit"]:hover {
     margin-top: 0.25rem;
     font-size: 0.875rem;
     color: var(--text-secondary);
+}
+
+/* Multi-select stock tag search bar */
+.real-asset-toolbar {
+    margin-bottom: 1.25rem;
+}
+
+.stock-search {
+    position: relative;
+    width: 100%;
+}
+
+.stock-search-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.35rem 0.5rem;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    cursor: text;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stock-search-box:hover {
+    border-color: var(--text-muted);
+}
+
+.stock-search-box.open {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+.stock-tags-area {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    flex: 1;
+    min-width: 0;
+}
+
+.stock-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #ffffff;
+    background-color: #0071bc;
+    border-radius: 4px;
+    line-height: 1.2;
+}
+
+.stock-tag-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.85);
+}
+
+.stock-tag-symbol {
+    letter-spacing: 0.01em;
+}
+
+.stock-tag-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    font-size: 0.95rem;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.85);
+    background: transparent;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    padding: 0;
+}
+
+.stock-tag-remove:hover {
+    color: #ffffff;
+    background-color: rgba(0, 0, 0, 0.2);
+}
+
+.stock-search-input {
+    flex: 1;
+    min-width: 140px;
+    padding: 0.25rem 0.25rem;
+    font-size: 0.92rem;
+    font-family: inherit;
+    color: var(--text-primary);
+    background: transparent;
+    border: none;
+    outline: none;
+}
+
+.stock-search-input::placeholder {
+    color: var(--text-muted);
+}
+
+.stock-search-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex-shrink: 0;
+}
+
+.stock-search-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    font-size: 0.95rem;
+    line-height: 1;
+    color: #ffffff;
+    background-color: #9ca3af;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.stock-search-icon-btn:hover {
+    background-color: #6b7280;
+}
+
+.stock-search-chevron {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    font-size: 0.65rem;
+    color: var(--text-secondary);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.stock-dropdown {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    z-index: 20;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    box-shadow: 0 10px 25px rgba(17, 24, 39, 0.12);
+    overflow: hidden;
+}
+
+.stock-dropdown-list {
+    max-height: 240px;
+    overflow-y: auto;
+}
+
+.stock-dropdown-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.6rem 0.85rem;
+    text-align: left;
+    font-family: inherit;
+    background-color: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border-subtle);
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.stock-dropdown-item:last-child {
+    border-bottom: none;
+}
+
+.stock-dropdown-item:hover {
+    background-color: #eff6ff;
+}
+
+.stock-option-symbol {
+    min-width: 58px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.stock-option-name {
+    flex: 1;
+    font-size: 0.86rem;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.stock-option-type {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background-color: var(--input-bg);
+    border: 1px solid var(--border-subtle);
+    border-radius: 4px;
+    padding: 0.1rem 0.4rem;
+}
+
+.stock-dropdown-status,
+.stock-dropdown-error {
+    padding: 0.75rem 0.9rem;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.stock-dropdown-error {
+    color: var(--error-color);
+}
+
+.stock-dropdown-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 0.75rem;
+    background-color: var(--input-bg);
+    border-top: 1px solid var(--border-subtle);
+}
+
+.stock-dropdown-hint {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+.stock-dropdown-close {
+    padding: 0.25rem 0.75rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    font-family: inherit;
+    color: var(--text-secondary);
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.stock-dropdown-close:hover {
+    color: var(--text-primary);
+    border-color: var(--text-muted);
+}
+
+/* Error banner inside chart card */
+.chart-error-banner {
+    margin-bottom: 1rem;
+    padding: 0.75rem 1rem;
+    font-size: 0.86rem;
+    color: var(--error-color);
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: var(--radius-sm);
+}
+
+/* Multi-asset comparison summary table */
+.comparison-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+}
+
+.comparison-table th {
+    text-align: left;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    padding: 0.4rem 0.5rem;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.comparison-table td {
+    padding: 0.55rem 0.5rem;
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.comparison-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.comparison-asset-cell {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
 }
 
 /* 2x2 KPI summary grid above the chart */
