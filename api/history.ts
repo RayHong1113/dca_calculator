@@ -1,3 +1,5 @@
+/// <reference types="node" />
+
 interface TiingoPriceItem {
   date?: string;
   close?: number;
