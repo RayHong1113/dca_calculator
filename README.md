@@ -20,6 +20,10 @@ DCA Calculator is a full-stack web application for simulating and backtesting Do
 
 ![Fixed Rate Projection](docs/screenshots/fixed_rate_projection.png)
 
+### Mobile Responsive View
+
+<img src="docs/screenshots/phone_version.png" alt="Mobile Responsive View" width="340" />
+
 ## User Stories
 
 - As an investor evaluating real market history, I want to search U.S. stocks and ETFs via a multi-select tag search bar and backtest my DCA schedule across custom date ranges, so that I can see how regular contributions would have performed using adjusted historical prices.
@@ -38,6 +42,7 @@ DCA Calculator is a full-stack web application for simulating and backtesting Do
 - **Market Data API**: Tiingo REST API (Ticker Search & Adjusted End-of-Day Historical Prices)
 - **Backend & Deployment**: Vercel Serverless Functions (`api/search.ts`, `api/history.ts`) with Edge `Cache-Control` and Vercel Analytics (`@vercel/analytics`)
 - **State & Architecture**: Modular component architecture with custom hooks (`useDcaForm`), per-mode isolated form state, and pure calculation utilities (`dcaCalculation.ts`, `realAssetCalculation.ts`)
+- **Testing Framework**: Vitest (`^5.1.2`)
 - **Code Quality**: ESLint (`^10.17.0`) with `typescript-eslint` and `eslint-plugin-react-hooks`
 - **Version Control**: Git and GitHub (feature-branch PR workflow & Conventional Commits)
 
@@ -81,11 +86,12 @@ DCA Calculator is a full-stack web application for simulating and backtesting Do
    npm run dev
    ```
 
-5. Build and lint for production verification:
+5. Run unit tests, lint, and production build checks:
 
    ```bash
-   npm run build
+   npm test
    npm run lint
+   npm run build
    ```
 
 ## Author
