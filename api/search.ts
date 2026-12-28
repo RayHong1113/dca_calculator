@@ -1,3 +1,5 @@
+/// <reference types="node" />
+
 interface TiingoSearchItem {
   ticker?: string;
   name?: string;
