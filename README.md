@@ -22,13 +22,13 @@ DCA Calculator is a full-stack web application for simulating and backtesting Do
 
 ### Mobile Responsive View
 
-<img src="docs/screenshots/phone_version.png" alt="Mobile Responsive View" width="340" />
+<img src="docs/screenshots/mobile_version.png" alt="Mobile Responsive View" width="340" />
 
 ## User Stories
 
 - As an investor evaluating real market history, I want to search U.S. stocks and ETFs via a multi-select tag search bar and backtest my DCA schedule across custom date ranges, so that I can see how regular contributions would have performed using adjusted historical prices.
-- As a user comparing multiple investment options, I want to add up to five tickers (such as `SPY`, `AAPL`, and `MSFT`) to the same chart and view a unified comparison summary table, so that I can directly compare portfolio value, investment gain, and total return against total capital invested.
-- As a long-term planner, I want to switch to a Fixed Rate mode with custom expected annual return and investment period while preserving each mode's form state independently, so that I can model hypothetical compound growth over decades without losing my backtest inputs.
+- As a user comparing multiple investment options, I want to add multiple tickers to the same chart and view a unified comparison summary table, so that I can directly compare portfolio value, investment gain, and total return against total capital invested.
+- As a long-term planner, I want to switch to a Fixed Rate mode with custom expected annual return and investment period while preserving each mode's form state independently, so that I can model hypothetical compound growth over decades.
 - As a user interacting with financial data, I want clean yearly/monthly chart axes paired with detailed hover tooltips and instant input validation, so that I can inspect month-by-month portfolio growth and immediately correct invalid dates or negative amounts.
 - As a security-conscious developer, I want third-party market data requests proxied through serverless backend endpoints with edge caching and environment variables, so that API credentials stay hidden from the browser, CORS restrictions are avoided, and rate limits are respected.
 - As a developer, I want a modular TypeScript codebase with clear separation of reusable UI components, custom state hooks, pure calculation utilities, and linting checks, so that the application is easy to maintain, verify, and extend.
