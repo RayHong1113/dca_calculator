@@ -66,7 +66,10 @@ export const calculateFixedRateDca = ({
   periodYears,
 }: FixedRateParams): DcaCalculationResult => {
   const periodsPerYear = PERIODS_PER_YEAR[recurringFrequency];
-  const totalPeriods = Math.max(1, Math.round(periodYears * periodsPerYear));
+  const totalPeriods = Math.max(
+    1,
+    Math.floor(periodYears * periodsPerYear + 1e-9)
+  );
   const periodRate = annualReturn / 100 / periodsPerYear;
 
   let totalInvested = initialInvestment;

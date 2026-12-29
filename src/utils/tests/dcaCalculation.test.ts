@@ -53,6 +53,20 @@ describe('dcaCalculation', () => {
     expect(result.points).toHaveLength(25); // Month 0 through Month 24
   });
 
+  it('floors partial contribution periods for fractional years', () => {
+    // 1.15 years * 12 months = 13.8 -> only 13 completed monthly contributions
+    const result = calculateFixedRateDca({
+      initialInvestment: 1000,
+      recurringInvestment: 100,
+      recurringFrequency: 'monthly',
+      annualReturn: 0,
+      periodYears: 1.15,
+    });
+
+    expect(result.totalContributions).toBe(13);
+    expect(result.totalInvested).toBe(2300);
+  });
+
   it('formats month tooltip labels clearly', () => {
     expect(formatMonthTooltipLabel(0)).toBe('Start (Year 0)');
     expect(formatMonthTooltipLabel(5)).toBe('Month 5');
