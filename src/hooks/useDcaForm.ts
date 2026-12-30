@@ -1,42 +1,23 @@
 import { useState, type SubmitEvent } from 'react';
+import {
+  DEFAULT_DCA_CONFIG,
+  type CalculationMode,
+  type FormErrors,
+  type FormValues,
+  type ModeFormFields,
+} from '../types/dca';
 import { getDefaultDateRange } from '../utils/date';
-
-export type CalculationMode = 'real-asset' | 'fixed-rate';
-export type Frequency = 'weekly' | 'biweekly' | 'monthly';
-
-export interface ModeFormFields {
-  initialInvestment: string;
-  recurringInvestment: string;
-  recurringFrequency: Frequency;
-  startDate: string;
-  endDate: string;
-  annualReturn: string;
-  periodYears: string;
-}
-
-export interface FormValues extends ModeFormFields {
-  mode: CalculationMode;
-}
-
-export interface FormErrors {
-  initialInvestment?: string;
-  recurringInvestment?: string;
-  startDate?: string;
-  endDate?: string;
-  annualReturn?: string;
-  periodYears?: string;
-}
 
 const createInitialFieldsByMode = (): Record<CalculationMode, ModeFormFields> => {
   const { startDate, endDate } = getDefaultDateRange();
   const baseFields: ModeFormFields = {
-    initialInvestment: '1000',
-    recurringInvestment: '100',
-    recurringFrequency: 'monthly',
+    initialInvestment: String(DEFAULT_DCA_CONFIG.initialInvestment),
+    recurringInvestment: String(DEFAULT_DCA_CONFIG.recurringInvestment),
+    recurringFrequency: DEFAULT_DCA_CONFIG.recurringFrequency,
     startDate,
     endDate,
-    annualReturn: '8',
-    periodYears: '10',
+    annualReturn: String(DEFAULT_DCA_CONFIG.annualReturn),
+    periodYears: String(DEFAULT_DCA_CONFIG.periodYears),
   };
 
   return {
@@ -45,12 +26,14 @@ const createInitialFieldsByMode = (): Record<CalculationMode, ModeFormFields> =>
   };
 };
 
-export function useDcaForm(onValidSubmit?: (values: FormValues) => void) {
+export function useDcaForm() {
   const [mode, setMode] = useState<CalculationMode>('real-asset');
-  const [fieldsByMode, setFieldsByMode] = useState<Record<CalculationMode, ModeFormFields>>(
-    createInitialFieldsByMode
-  );
-  const [errorsByMode, setErrorsByMode] = useState<Record<CalculationMode, FormErrors>>({
+  const [fieldsByMode, setFieldsByMode] = useState<
+    Record<CalculationMode, ModeFormFields>
+  >(createInitialFieldsByMode);
+  const [errorsByMode, setErrorsByMode] = useState<
+    Record<CalculationMode, FormErrors>
+  >({
     'real-asset': {},
     'fixed-rate': {},
   });
@@ -59,7 +42,10 @@ export function useDcaForm(onValidSubmit?: (values: FormValues) => void) {
   const values: FormValues = { mode, ...activeFields };
   const errors: FormErrors = errorsByMode[mode];
 
-  const updateField = <K extends keyof FormValues>(field: K, value: FormValues[K]) => {
+  const updateField = <K extends keyof FormValues>(
+    field: K,
+    value: FormValues[K]
+  ) => {
     if (field === 'mode') {
       setMode(value as CalculationMode);
       return;
@@ -86,7 +72,10 @@ export function useDcaForm(onValidSubmit?: (values: FormValues) => void) {
     }
   };
 
-  const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
+  const handleSubmit = (
+    e: SubmitEvent<HTMLFormElement>,
+    onValidSubmit?: (values: FormValues) => void
+  ) => {
     e.preventDefault();
 
     // Default empty numeric inputs to "0" for the active mode only
@@ -129,7 +118,10 @@ export function useDcaForm(onValidSubmit?: (values: FormValues) => void) {
 
       if (!nextFields.endDate) {
         nextErrors.endDate = 'Please select a valid end date.';
-      } else if (nextFields.startDate && nextFields.endDate <= nextFields.startDate) {
+      } else if (
+        nextFields.startDate &&
+        nextFields.endDate <= nextFields.startDate
+      ) {
         nextErrors.endDate = 'End date must be later than start date.';
       }
     } else {
@@ -157,8 +149,6 @@ export function useDcaForm(onValidSubmit?: (values: FormValues) => void) {
     const validatedValues: FormValues = { mode, ...nextFields };
     if (onValidSubmit) {
       onValidSubmit(validatedValues);
-    } else {
-      console.log('Validated form values:', validatedValues);
     }
   };
 

@@ -1,4 +1,8 @@
-import type { Frequency } from '../hooks/useDcaForm';
+import {
+  DEFAULT_DCA_CONFIG,
+  type FormValues,
+  type Frequency,
+} from '../types/dca';
 
 export interface FixedRateParams {
   initialInvestment: number;
@@ -132,6 +136,26 @@ export const calculateFixedRateDca = ({
     points,
   };
 };
+
+/**
+ * Maps validated form string values to numeric inputs and runs fixed-rate DCA calculation.
+ */
+export const computeFixedRateFromForm = (
+  values: FormValues
+): DcaCalculationResult =>
+  calculateFixedRateDca({
+    initialInvestment: Number(values.initialInvestment),
+    recurringInvestment: Number(values.recurringInvestment),
+    recurringFrequency: values.recurringFrequency,
+    annualReturn: Number(values.annualReturn),
+    periodYears: Number(values.periodYears),
+  });
+
+/**
+ * Runs fixed-rate DCA calculation using the app's default investment parameters.
+ */
+export const calculateDefaultFixedRateDca = (): DcaCalculationResult =>
+  calculateFixedRateDca(DEFAULT_DCA_CONFIG);
 
 /**
  * Formats a number as USD currency (e.g. $12,345.67).
