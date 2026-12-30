@@ -1,5 +1,5 @@
 import type { SelectedAsset, StockOption } from '../data/popularAssets';
-import type { CalculationMode } from '../hooks/useDcaForm';
+import type { CalculationMode } from '../types/dca';
 import {
   formatMonthTooltipLabel,
   type DcaCalculationResult,

@@ -7,7 +7,7 @@ import type {
   FormErrors,
   FormValues,
   Frequency,
-} from '../hooks/useDcaForm';
+} from '../types/dca';
 
 const MODE_OPTIONS: readonly ModeOption<CalculationMode>[] = [
   { value: 'real-asset', label: 'By Real Asset' },

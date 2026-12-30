@@ -1,6 +1,10 @@
 import type { SelectedAsset } from '../data/popularAssets';
-import type { Frequency } from '../hooks/useDcaForm';
-import { formatDateForInput } from './date';
+import {
+  DEFAULT_DCA_CONFIG,
+  type FormValues,
+  type Frequency,
+} from '../types/dca';
+import { formatDateForInput, getDefaultDateRange } from './date';
 import type { DailyPrice } from './tiingoApi';
 
 export interface AssetDcaSummary {
@@ -28,15 +32,45 @@ export interface RealAssetDcaResult {
   points: RealAssetChartPoint[];
 }
 
-export interface RealAssetDcaParams {
-  assets: SelectedAsset[];
-  pricesBySymbol: Record<string, DailyPrice[]>;
+export interface RealAssetQueryParams {
   initialInvestment: number;
   recurringInvestment: number;
   recurringFrequency: Frequency;
   startDate: string;
   endDate: string;
 }
+
+export interface RealAssetDcaParams extends RealAssetQueryParams {
+  assets: SelectedAsset[];
+  pricesBySymbol: Record<string, DailyPrice[]>;
+}
+
+/**
+ * Returns default query parameters for real-asset historical backtesting.
+ */
+export const getDefaultRealAssetParams = (): RealAssetQueryParams => {
+  const { startDate, endDate } = getDefaultDateRange();
+  return {
+    initialInvestment: DEFAULT_DCA_CONFIG.initialInvestment,
+    recurringInvestment: DEFAULT_DCA_CONFIG.recurringInvestment,
+    recurringFrequency: DEFAULT_DCA_CONFIG.recurringFrequency,
+    startDate,
+    endDate,
+  };
+};
+
+/**
+ * Maps validated form string values to numeric real-asset query parameters.
+ */
+export const toRealAssetQueryParams = (
+  values: FormValues
+): RealAssetQueryParams => ({
+  initialInvestment: Number(values.initialInvestment),
+  recurringInvestment: Number(values.recurringInvestment),
+  recurringFrequency: values.recurringFrequency,
+  startDate: values.startDate,
+  endDate: values.endDate,
+});
 
 const MONTH_SHORT = [
   'Jan',
